@@ -1,0 +1,16 @@
+name: axenda_potential
+repository: https://github.com/SultanAbbas0/ax-potential
+
+packages:
+  - "packages/*"
+  - "apps/*"
+
+metrics:
+  run: |
+    melos exec -c 1 --ignore="*example*" -- \
+      flutter pub run dart_code_metrics:metrics analyze lib
+  description: |
+    Run `dart_code_metrics` in all packages.
+     - Note: you can also rely on your IDEs Dart Analysis / Issues window.
+
+

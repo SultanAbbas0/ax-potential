@@ -1,0 +1,34 @@
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+subprojects {
+    afterEvaluate {
+        if (it.plugins.hasPlugin("com.android.library")) {
+            if (!it.android.namespace) {
+                def manifestFile = it.android.sourceSets.main.manifest.srcFile
+                if (manifestFile.exists()) {
+                    def matcher = manifestFile.text =~ /package="([^"]+)"/
+                    if (matcher.find()) {
+                        it.android.namespace = matcher.group(1)
+                    }
+                }
+            }
+        }
+    }
+}
+
+rootProject.buildDir = "../build"
+subprojects {
+    project.buildDir = "${rootProject.buildDir}/${project.name}"
+}
+subprojects {
+    project.evaluationDependsOn(":app")
+}
+
+tasks.register("clean", Delete) {
+    delete rootProject.layout.buildDirectory
+}
