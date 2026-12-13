@@ -1,5 +1,15 @@
 # Axenda Potential
 
+> Browse and share university study plans: filter by university and major, fuzzy-search titles, and hand a plan to a friend with a QR code.
+
+<p>
+  <img src="screenshots/3.png" width="30%" alt="Explore plans screen with search and plans from several universities">
+  <img src="screenshots/5.png" width="30%" alt="Opening a shared plan by entering its plan code">
+  <img src="screenshots/6.png" width="30%" alt="QR scanner for opening a shared plan">
+</p>
+
+**Stack:** Flutter, Riverpod, Supabase, go_router, Melos
+
 A cross-platform Flutter application for discovering and sharing university degree/study plans — browse by university and major, fuzzy-search by title, and scan/generate QR codes to hand a plan off instantly. Backed by a real-time Supabase (Postgres) backend and structured as a Melos monorepo with a shared, publishable UI package.
 
 ![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter)
@@ -164,8 +174,8 @@ Local edits to `ax_ui` are picked up by the app immediately — no publish/versi
 
 ```bash
 # 1. Clone the repo
-git clone <repo-url>
-cd ax-potential-master
+git clone https://github.com/SultanAbbas0/ax-potential.git
+cd ax-potential
 
 # 2. Bootstrap the monorepo (links packages, installs deps for all)
 melos bootstrap
@@ -206,9 +216,9 @@ The app expects these tables:
 
 ## Screenshots
 
-<img src="screenshots/1.png" alt="Screenshot" width="25%">
-<img src="screenshots/2.png" alt="Screenshot" width="25%">
-<img src="screenshots/3.png" alt="Screenshot" width="25%">
-<img src="screenshots/4.png" alt="Screenshot" width="25%">
-<img src="screenshots/5.png" alt="Screenshot" width="25%">
-<img src="screenshots/6.png" alt="Screenshot" width="25%">
+<img src="screenshots/1.png" alt="Login screen" width="25%">
+<img src="screenshots/2.png" alt="Plans home with goals, grades and sharing shortcuts" width="25%">
+<img src="screenshots/3.png" alt="Explore plans with search" width="25%">
+<img src="screenshots/4.png" alt="Add a new plan from a template, from scratch, by QR or by code" width="25%">
+<img src="screenshots/5.png" alt="Open a shared plan by its code" width="25%">
+<img src="screenshots/6.png" alt="QR scanner" width="25%">
